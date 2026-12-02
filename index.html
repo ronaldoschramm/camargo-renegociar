@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camargo Intermediação — Renegocie suas dívidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b3d6e; --navy-2:#0f4c88; --navy-dark:#082c50; --gold:#e8a317; --gold-2:#f5b92e;
+  --green:#16a34a; --wa:#25d366; --bg:#f5f7fb; --card:#fff; --text:#1f2937; --muted:#6b7280; --line:#e3e8ef;
+  --radius:16px; --shadow:0 10px 30px rgba(11,61,110,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:14px 26px;transition:.2s}
+.btn-gold{background:var(--gold);color:#1b1300}.btn-gold:hover{background:var(--gold-2);transform:translateY(-1px)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-2)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}.btn-ghost:hover{border-color:#fff}
+
+/* topo */
+.topbar{background:var(--navy-dark);color:#cfe0f3;font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;padding:8px 20px;gap:12px;flex-wrap:wrap}
+header.nav{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);font-size:20px;letter-spacing:-.3px}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy-2));display:grid;place-items:center;color:var(--gold);font-size:22px;font-weight:800}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-top:-4px}
+nav.menu{display:flex;gap:22px;font-weight:600;font-size:15px;color:#334155;white-space:nowrap}
+nav.menu a:hover{color:var(--navy)}
+.nav-cta{display:flex;gap:10px;align-items:center;white-space:nowrap}
+.nav-cta .crm-link{font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--line);padding:9px 14px;border-radius:999px}
+.nav-cta .crm-link:hover{color:var(--navy);border-color:var(--navy)}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d63a8 0%,transparent 60%),linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;padding:70px 0 190px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(232,163,23,.15);color:var(--gold-2);border:1px solid rgba(232,163,23,.35);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+.hero h1{font-size:50px;line-height:1.08;letter-spacing:-1.5px;margin:18px 0 16px;font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero p.lead{font-size:18px;color:#cfe0f3;max-width:540px}
+.search{margin-top:30px;background:#fff;border-radius:20px;padding:10px;display:flex;gap:10px;box-shadow:0 20px 40px rgba(0,0,0,.25);max-width:560px}
+.search .tabs{display:flex;background:var(--bg);border-radius:14px;padding:4px}
+.search .tabs button{border:none;background:none;font:inherit;font-weight:700;font-size:13px;padding:10px 14px;border-radius:10px;color:var(--muted);cursor:pointer}
+.search .tabs button.on{background:#fff;color:var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.search input{flex:1;border:none;outline:none;font:inherit;font-size:17px;padding:0 8px;color:var(--text);min-width:0}
+.trust{display:flex;gap:22px;margin-top:22px;font-size:14px;color:#cfe0f3;flex-wrap:wrap}
+.trust b{color:#fff}
+.hero-card{background:#fff;color:var(--text);border-radius:24px;padding:26px;box-shadow:0 30px 60px rgba(0,0,0,.3);position:relative}
+.hero-card h3{font-size:15px;color:var(--muted);font-weight:600}
+.debt{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.debt:last-of-type{border:none}
+.debt .who{display:flex;gap:12px;align-items:center}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px}
+.debt small{color:var(--muted);display:block;font-size:12px}
+.old{text-decoration:line-through;color:#9ca3af;font-size:13px;text-align:right}
+.new{color:var(--green);font-weight:800;font-size:17px;text-align:right}
+.tag-off{background:#dcfce7;color:var(--green);font-weight:700;font-size:11px;padding:3px 8px;border-radius:999px}
+.float-badge{position:absolute;left:-28px;bottom:-34px;background:var(--gold);color:#1b1300;border-radius:16px;padding:14px 18px;font-weight:800;box-shadow:var(--shadow)}
+.float-badge small{display:block;font-weight:600;font-size:12px}
+
+/* steps */
+section{padding:80px 0}
+.sec-title{text-align:center;max-width:680px;margin:0 auto 46px}
+.sec-title .eyebrow{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.sec-title h2{font-size:36px;color:var(--navy);letter-spacing:-.8px;margin:8px 0 10px;line-height:1.15}
+.sec-title p{color:var(--muted);font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:-110px;position:relative;z-index:2}
+.step{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.step .n{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:14px}
+.step h4{color:var(--navy);font-size:17px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px}
+
+/* público */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.aud{border-radius:24px;padding:40px;position:relative;overflow:hidden}
+.aud.pf{background:linear-gradient(135deg,#fff,#eef4fb);border:1px solid var(--line)}
+.aud.pj{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff}
+.aud h3{font-size:26px;margin:10px 0}
+.aud ul{list-style:none;margin:18px 0 26px;display:grid;gap:10px}
+.aud li::before{content:"✓";color:var(--green);font-weight:800;margin-right:10px}
+.aud.pj li::before{color:var(--gold)}
+.aud .big{position:absolute;right:-10px;bottom:-30px;font-size:150px;opacity:.08}
+
+/* categorias */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 14px;text-align:center;font-weight:600;color:#334155;font-size:14px;transition:.2s}
+.cat:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:var(--shadow)}
+.cat div{font-size:30px;margin-bottom:8px}
+
+/* consultas */
+.consultas{background:#fff}
+.ctabs{display:flex;justify-content:center;gap:10px;margin-bottom:30px}
+.ctabs button{font:inherit;font-weight:700;padding:11px 24px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.ctabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cq{border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px;background:#fff;transition:.2s}
+.cq:hover{box-shadow:var(--shadow);border-color:#c8d6e8}
+.cq .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cq h4{color:var(--navy);font-size:17px}
+.cq .doc{font-size:11px;font-weight:700;background:#eef4fb;color:var(--navy);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.cq p{color:var(--muted);font-size:14px;flex:1}
+.cq .foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.cq .price{font-weight:800;font-size:20px;color:var(--text)}
+.cq .price small{font-size:12px;color:var(--muted);font-weight:500}
+.cq .btn{padding:10px 18px;font-size:14px}
+.cq.featured{border:2px solid var(--gold);position:relative}
+.cq.featured::after{content:"Mais completo";position:absolute;top:-12px;left:20px;background:var(--gold);color:#1b1300;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px}
+.pix-note{text-align:center;color:var(--muted);margin-top:24px;font-size:14px}
+
+/* números */
+.numbers{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;padding:60px 0}
+.numbers .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.numbers b{display:block;font-size:40px;color:var(--gold);letter-spacing:-1px}
+.numbers span{color:#cfe0f3}
+
+/* depoimentos */
+.testis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.testi{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.stars{color:var(--gold);letter-spacing:2px}
+.testi p{margin:12px 0 16px;color:#374151}
+.testi .who{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--navy);font-size:14px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#dbe7f5;display:grid;place-items:center;color:var(--navy);font-weight:800}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+summary{cursor:pointer;font-weight:700;color:var(--navy);list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:22px;color:var(--gold);line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+
+/* cta */
+.cta-band{background:var(--gold);border-radius:28px;padding:50px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.cta-band h2{font-size:32px;color:var(--navy-dark);letter-spacing:-.6px;line-height:1.15}
+.cta-band p{color:#4a3600;margin-top:8px}
+.form{background:#fff;border-radius:20px;padding:24px;display:grid;gap:10px;box-shadow:var(--shadow)}
+.form input,.form select{font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:12px;outline:none;width:100%}
+.form input:focus{border-color:var(--navy)}
+.form .btn{justify-content:center}
+.form small{color:var(--muted);font-size:12px}
+
+footer{background:var(--navy-dark);color:#a9c1dc;padding:60px 0 24px;margin-top:80px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h5{color:#fff;font-size:15px;margin-bottom:12px}
+footer li{list-style:none;margin-bottom:8px}
+footer .logo{color:#fff}
+footer .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px}
+
+/* flutuantes */
+.fab-wrap{position:fixed;right:22px;bottom:22px;display:flex;flex-direction:column;gap:14px;z-index:90;align-items:flex-end}
+.fab{width:62px;height:62px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.25);transition:.2s;position:relative}
+.fab:hover{transform:scale(1.07)}
+.fab.wa{background:var(--wa)}
+.fab.bot{background:linear-gradient(135deg,var(--navy),var(--navy-2))}
+.fab.bot::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.bubble{background:#fff;color:var(--text);padding:12px 16px;border-radius:14px 14px 4px 14px;box-shadow:var(--shadow);font-size:14px;font-weight:500;max-width:250px;animation:fadeIn .5s 1s both}
+.bubble b{color:var(--navy)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+
+/* chat */
+.chat{position:fixed;right:22px;bottom:100px;width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 130px);background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.3);z-index:95;display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex;animation:fadeIn .25s both}
+.chat-h{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.chat-h .av{width:42px;height:42px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:20px}
+.chat-h b{display:block}
+.chat-h small{color:#9fe0b4;font-size:12px}
+.chat-h button{margin-left:auto;background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f6f8fb}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.45}
+.m.b{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.m.u{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.m a.handoff{display:inline-flex;margin-top:8px;background:var(--wa);color:#fff;font-weight:700;padding:9px 14px;border-radius:999px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px;background:#f6f8fb}
+.chips button{font:inherit;font-size:12px;font-weight:600;border:1px solid #c8d6e8;background:#fff;color:var(--navy);padding:7px 11px;border-radius:999px;cursor:pointer}
+.chips button:hover{background:#eef4fb}
+.chat-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-in input{flex:1;font:inherit;border:1px solid var(--line);border-radius:999px;padding:11px 16px;outline:none}
+.chat-in button{background:var(--gold);border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:18px}
+.chat-f{text-align:center;font-size:11px;color:var(--muted);padding:0 0 8px}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9ca3af;margin:0 2px;animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.2}}
+
+/* modal whatsapp */
+.modal{position:fixed;inset:0;background:rgba(8,44,80,.55);display:none;place-items:center;z-index:120;padding:16px}
+.modal.open{display:grid}
+.modal .box{background:#fff;border-radius:22px;padding:28px;width:400px;max-width:100%;animation:fadeIn .25s both}
+.modal h3{color:var(--navy);display:flex;gap:10px;align-items:center}
+.modal p{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.modal .btn.wa{background:var(--wa);color:#fff;width:100%;justify-content:center}
+.toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:200;display:none;box-shadow:var(--shadow)}
+.toast.show{display:block;animation:fadeIn .3s both}
+
+/* CRM */
+#crm{display:none;min-height:100vh;background:#eef2f7}
+.crm-top{background:var(--navy-dark);color:#fff;height:64px;display:flex;align-items:center;padding:0 22px;gap:20px}
+.crm-top .logo{color:#fff;font-size:17px}
+.crm-top .logo .mark{width:34px;height:34px;font-size:18px}
+.crm-top .sp{flex:1}
+.crm-top input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;width:260px}
+.crm-top .user{display:flex;gap:10px;align-items:center;font-size:14px}
+.crm-top .back{color:#cfe0f3;font-size:13px;border:1px solid rgba(255,255,255,.2);padding:8px 12px;border-radius:10px;cursor:pointer;background:none;font:inherit}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:20px 22px 6px}
+.kpi{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.kpi small{color:var(--muted);font-size:12px;font-weight:600}
+.kpi b{display:block;font-size:26px;color:var(--navy)}
+.kpi em{font-style:normal;font-size:12px;color:var(--green);font-weight:600}
+.filters{display:flex;gap:8px;padding:14px 22px;flex-wrap:wrap}
+.filters span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:#475569}
+.filters span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.board{display:grid;grid-template-columns:repeat(6,minmax(230px,1fr));gap:14px;padding:6px 22px 30px;overflow-x:auto}
+.col{background:#e3e9f1;border-radius:14px;padding:10px;min-height:420px}
+.col h4{font-size:13px;color:#334155;display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px;text-transform:uppercase;letter-spacing:.5px}
+.col h4 i{font-style:normal;background:#fff;border-radius:999px;padding:1px 9px;font-size:12px}
+.col h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px}
+.col h4 .t{display:flex;align-items:center;flex:1}
+.col.drag{outline:2px dashed var(--navy);outline-offset:-4px}
+.kc{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.06);cursor:grab;border-left:4px solid var(--c)}
+.kc:active{cursor:grabbing}
+.kc .top{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.kc b{font-size:14px;color:#0f172a}
+.src{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.src.ia{background:#ede9fe;color:#6d28d9}.src.wa{background:#dcfce7;color:#15803d}.src.form{background:#e0f2fe;color:#0369a1}.src.cons{background:#fef3c7;color:#b45309}
+.kc p{font-size:12.5px;color:var(--muted);margin:6px 0}
+.kc .meta{display:flex;justify-content:space-between;font-size:12px;color:#64748b;align-items:center}
+.kc .val{font-weight:700;color:var(--navy)}
+.kc .tp{font-size:10.5px;font-weight:700;background:#f1f5f9;padding:2px 7px;border-radius:6px;color:#475569}
+.kc .waic{color:var(--wa);font-weight:700}
+.proto-note{position:fixed;left:16px;bottom:16px;background:#0f172a;color:#e2e8f0;font-size:12px;padding:8px 12px;border-radius:10px;z-index:80;opacity:.85}
+
+@media (max-width:1100px){nav.menu{gap:16px;font-size:14px}}
+@media (max-width:980px){
+  nav.menu{display:none}
+  .hero .wrap,.duo,.cta-band{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  .steps,.cgrid,.testis{grid-template-columns:1fr 1fr}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .numbers .wrap{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .float-badge{left:10px}
+}
+@media (max-width:600px){
+  .steps,.cgrid,.testis{grid-template-columns:1fr}
+  .search{flex-direction:column}
+  .nav-cta .crm-link{display:none}
+  .cta-band{padding:28px}
+}
+</style>
+</head>
+<body>
+
+<div id="site">
+  <div class="topbar"><div class="wrap">
+    <span>🔒 Ambiente seguro · Atendimento de seg. a sex. 8h–18h e sáb. 8h–12h</span>
+    <span>📞 (00) 0000-0000 · contato@camargointermediacao.com.br</span>
+  </div></div>
+
+  <header class="nav"><div class="wrap">
+    <a href="#" class="logo"><div class="mark">C</div><div>Camargo<small>Intermediação</small></div></a>
+    <nav class="menu">
+      <a href="#como">Como funciona</a>
+      <a href="#publico">Para você</a>
+      <a href="#publico">Para empresas</a>
+      <a href="#consultas">Consultas</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="crm-link" href="#" onclick="showCRM(true);return false">🔐 Área da equipe</a>
+      <a class="btn btn-navy" href="#contato">Quero negociar</a>
+    </div>
+  </div></header>
+
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="pill">⭐ Descontos de até 90% nas suas dívidas</span>
+      <h1>Renegocie suas dívidas e <span>volte a ter crédito</span></h1>
+      <p class="lead">A Camargo Intermediação negocia por você com bancos, financeiras, cartões e lojas. Para pessoas e empresas — sem filas, com segurança e atendimento humano.</p>
+      <div class="search">
+        <div class="tabs"><button class="on" onclick="setDoc(this,'CPF')">CPF</button><button onclick="setDoc(this,'CNPJ')">CNPJ</button></div>
+        <input id="docIn" placeholder="Digite seu CPF" inputmode="numeric">
+        <button class="btn btn-gold" onclick="consultar()">Consultar agora</button>
+      </div>
+      <div class="trust"><span>✅ <b>100% on-line</b></span><span>🛡️ <b>Dados protegidos</b> (LGPD)</span><span>🤝 <b>Atendimento humano</b></span></div>
+    </div>
+    <div class="hero-card">
+      <h3>Exemplo de propostas de acordo</h3>
+      <div class="debt"><div class="who"><div class="ico" style="background:#fee2e2">💳</div><div><b>Cartão de crédito</b><small>Atraso desde 2023</small></div></div><div><div class="old">R$ 8.420,00</div><div class="new">R$ 1.263,00</div></div></div>
+      <div class="debt"><div class="who"><div class="ico" style="background:#e0f2fe">🏦</div><div><b>Empréstimo pessoal</b><small>Banco · 14 parcelas em aberto</small></div></div><div><div class="old">R$ 12.900,00</div><div class="new">R$ 3.870,00</div></div></div>
+      <div class="debt"><div class="who"><div class="ico" style="background:#fef3c7">🛍️</div><div><b>Crediário de loja</b><small>Varejo</small></div></div><div><div class="old">R$ 1.540,00</div><div class="new">R$ 308,00</div></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span class="tag-off">Economia média de 78%</span><a class="btn btn-gold" style="padding:10px 18px;font-size:14px" href="#contato">Ver minhas ofertas</a></div>
+      <div class="float-badge">+ 3.500<small>acordos intermediados</small></div>
+    </div>
+  </div></section>
+
+  <div class="wrap" id="como">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Consulte</h4><p>Informe seu CPF ou CNPJ e veja restrições, protestos e score.</p></div>
+      <div class="step"><div class="n">2</div><h4>Fale com a gente</h4><p>Nosso assistente tira suas dúvidas e um especialista analisa o seu caso.</p></div>
+      <div class="step"><div class="n">3</div><h4>Receba a proposta</h4><p>Negociamos com os credores as melhores condições de desconto e parcelamento.</p></div>
+      <div class="step"><div class="n">4</div><h4>Feche o acordo</h4><p>Pague à vista ou parcelado e acompanhe a baixa do seu nome.</p></div>
+    </div>
+  </div>
+
+  <section id="publico"><div class="wrap">
+    <div class="sec-title"><span class="eyebrow">Para quem é</span><h2>Soluções para você e para a sua empresa</h2><p>Cada caso é analisado individualmente por um especialista em negociação.</p></div>
+    <div class="duo">
+      <div class="aud pf"><span class="pill" style="color:var(--navy);background:#eef4fb;border-color:#c8d6e8">👤 Pessoa física · CPF</span>
+        <h3 style="color:var(--navy)">Limpe seu nome e recupere seu crédito</h3>
+        <ul><li>Dívidas de cartão, cheque especial e empréstimos</li><li>Financeiras, telefonia, contas de consumo e varejo</li><li>Orientação para aumentar seu score</li><li>Acordo à vista ou parcelado, cabendo no seu bolso</li></ul>
+        <a class="btn btn-navy" href="#contato">Negociar meu CPF</a><div class="big">👤</div></div>
+      <div class="aud pj"><span class="pill">🏢 Empresas · CNPJ</span>
+        <h3>Regularize o CNPJ e volte a crescer</h3>
+        <ul><li>Restrições em SPC, Serasa e Boa Vista</li><li>Protestos em cartório e títulos em aberto</li><li>Dívidas bancárias e com fornecedores</li><li>Atendimento para MEI, ME e EPP</li></ul>
+        <a class="btn btn-gold" href="#contato">Negociar meu CNPJ</a><div class="big">🏢</div></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-title" style="margin-bottom:30px"><h2 style="font-size:28px">Negociamos com todos os tipos de credores</h2></div>
+    <div class="cats">
+      <div class="cat"><div>🏦</div>Bancos</div><div class="cat"><div>💳</div>Cartões</div><div class="cat"><div>💰</div>Financeiras</div>
+      <div class="cat"><div>📱</div>Telefonia</div><div class="cat"><div>🛍️</div>Varejo</div><div class="cat"><div>⚡</div>Contas de consumo</div>
+    </div>
+  </div></section>
+
+  <section class="consultas" id="consultas"><div class="wrap">
+    <div class="sec-title"><span class="eyebrow">Central de consultas</span><h2>Saiba exatamente a sua situação</h2><p>Resultado em segundos, com relatório em PDF. Pagamento via Pix.</p></div>
+    <div class="ctabs"><button class="on" onclick="tabC(this,'pf')">Pessoa física (CPF)</button><button onclick="tabC(this,'pj')">Empresa (CNPJ)</button></div>
+    <div class="cgrid" id="cg-pf">
+      <div class="cq"><div class="head"><h4>Relatório Cadastral CPF</h4><span class="doc">CPF</span></div><p>Dados cadastrais completos da pessoa física em PDF.</p><div class="foot"><div class="price">R$ 0,99 <small>/consulta</small></div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq featured"><div class="head"><h4>SCPC Net PF</h4><span class="doc">CPF</span></div><p>Restrições, pendências e dívidas negativadas no SCPC.</p><div class="foot"><div class="price">R$ 2,10 <small>/consulta</small></div><button class="btn btn-gold" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq"><div class="head"><h4>Score de Crédito</h4><span class="doc">CPF</span></div><p>Pontuação de crédito e análise do risco de inadimplência.</p><div class="foot"><div class="price">R$ 2,97 <small>/consulta</small></div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq"><div class="head"><h4>Protestos Nacional</h4><span class="doc">CPF</span></div><p>Títulos protestados em cartórios de todo o Brasil.</p><div class="foot"><div class="price">R$ 5,25 <small>/consulta</small></div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq"><div class="head"><h4>SCR – Banco Central</h4><span class="doc">CPF</span></div><p>Resumo das suas dívidas e operações com bancos.</p><div class="foot"><div class="price">sob consulta</div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq"><div class="head"><h4>CADIN</h4><span class="doc">CPF</span></div><p>Inadimplência com órgãos e entidades públicas.</p><div class="foot"><div class="price">R$ 0,99 <small>/consulta</small></div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+    </div>
+    <div class="cgrid" id="cg-pj" style="display:none">
+      <div class="cq featured"><div class="head"><h4>Relatório de Crédito PJ</h4><span class="doc">CNPJ</span></div><p>Cadastro, sócios, SCPC, protestos, ações judiciais e score em um único PDF.</p><div class="foot"><div class="price">R$ 21,03 <small>/relatório</small></div><button class="btn btn-gold" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq"><div class="head"><h4>SCPC Net PJ</h4><span class="doc">CNPJ</span></div><p>Restrições e pendências comerciais e bancárias da empresa.</p><div class="foot"><div class="price">R$ 4,50 <small>/consulta</small></div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq"><div class="head"><h4>Cadastro PJ Plus</h4><span class="doc">CNPJ</span></div><p>Situação na Receita, porte, CNAEs, endereço e contatos.</p><div class="foot"><div class="price">R$ 0,99 <small>/consulta</small></div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq"><div class="head"><h4>Protestos Nacional</h4><span class="doc">CNPJ</span></div><p>Títulos protestados em cartórios de todo o Brasil.</p><div class="foot"><div class="price">R$ 5,25 <small>/consulta</small></div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq"><div class="head"><h4>Detalhamento Negativo</h4><span class="doc">CNPJ</span></div><p>Ações judiciais, falência, recuperação judicial e cheques.</p><div class="foot"><div class="price">R$ 3,57 <small>/consulta</small></div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+      <div class="cq"><div class="head"><h4>Cadastral e Vínculos PJ</h4><span class="doc">CNPJ</span></div><p>Empresa, titular e outras empresas ligadas aos sócios.</p><div class="foot"><div class="price">R$ 8,58 <small>/relatório</small></div><button class="btn btn-navy" onclick="consultar()">Consultar</button></div></div>
+    </div>
+    <p class="pix-note">⚡ Pagamento via Pix · Relatório em PDF disponível para download · Uso conforme a LGPD</p>
+  </div></section>
+
+  <div class="numbers"><div class="wrap">
+    <div><b>+3.500</b><span>acordos intermediados</span></div>
+    <div><b>78%</b><span>de economia média</span></div>
+    <div><b>+150</b><span>tipos de consulta</span></div>
+    <div><b>24h</b><span>assistente on-line</span></div>
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="sec-title"><span class="eyebrow">Depoimentos</span><h2>Quem negociou, recomenda</h2></div>
+    <div class="testis">
+      <div class="testi"><div class="stars">★★★★★</div><p>“Estava com o nome sujo havia 3 anos. Em duas semanas fechei acordo do cartão com um desconto que eu nunca conseguiria sozinho.”</p><div class="who"><div class="avatar">M</div>Marcos · São Paulo/SP</div></div>
+      <div class="testi"><div class="stars">★★★★★</div><p>“Minha empresa tinha protestos que travavam o crédito no banco. A equipe resolveu tudo e me orientou em cada etapa.”</p><div class="who"><div class="avatar">R</div>Renata · Empresária</div></div>
+      <div class="testi"><div class="stars">★★★★★</div><p>“Tirei minhas dúvidas com o assistente à noite e no dia seguinte já estava falando com um especialista. Muito prático.”</p><div class="who"><div class="avatar">J</div>Juliana · Campinas/SP</div></div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:14px">* Depoimentos e números ilustrativos para o protótipo.</p>
+  </div></section>
+
+  <section id="faq" style="padding-top:0"><div class="wrap">
+    <div class="sec-title"><span class="eyebrow">Dúvidas frequentes</span><h2>Perguntas que sempre recebemos</h2></div>
+    <div class="faq">
+      <details open><summary>Como funciona a intermediação da Camargo?</summary><p>Analisamos suas dívidas, entramos em contato com os credores e buscamos as melhores condições de desconto e parcelamento. Você só fecha o acordo se concordar com a proposta.</p></details>
+      <details><summary>É seguro informar meu CPF ou CNPJ?</summary><p>Sim. O site é criptografado e seus dados são tratados conforme a LGPD, usados exclusivamente para o seu atendimento.</p></details>
+      <details><summary>Quanto tempo meu nome demora para ser limpo?</summary><p>Após o pagamento do acordo (ou da 1ª parcela), o credor tem até 5 dias úteis para retirar a restrição dos órgãos de proteção ao crédito.</p></details>
+      <details><summary>Atendem empresas também?</summary><p>Sim. Atendemos MEI, ME e EPP com dívidas bancárias, protestos e restrições no CNPJ.</p></details>
+      <details><summary>Meu score sobe depois do acordo?</summary><p>Em geral, sim. Com a retirada das restrições e o pagamento em dia, o score tende a se recuperar gradualmente.</p></details>
+    </div>
+  </div></section>
+
+  <div class="wrap" id="contato">
+    <div class="cta-band">
+      <div><h2>Pronto para sair do vermelho?</h2><p>Deixe seus dados e um especialista da Camargo entra em contato para analisar o seu caso, sem compromisso.</p></div>
+      <form class="form" onsubmit="lead(event)">
+        <input required placeholder="Seu nome" id="fNome">
+        <input required placeholder="WhatsApp com DDD" id="fTel">
+        <select id="fTipo"><option>Pessoa física (CPF)</option><option>Empresa (CNPJ)</option></select>
+        <input placeholder="Valor aproximado das dívidas (opcional)">
+        <button class="btn btn-navy">Quero renegociar</button>
+        <small>🔒 Ao enviar, você concorda com a nossa Política de Privacidade.</small>
+      </form>
+    </div>
+  </div>
+
+  <footer><div class="wrap">
+    <div class="cols">
+      <div><a class="logo"><div class="mark">C</div><div>Camargo<small>Intermediação</small></div></a><p style="margin-top:14px">Intermediação de renegociação de dívidas para pessoas físicas e empresas.</p></div>
+      <div><h5>Soluções</h5><ul><li>Para você (CPF)</li><li>Para empresas (CNPJ)</li><li>Consultas</li></ul></div>
+      <div><h5>Institucional</h5><ul><li>Quem somos</li><li>Dúvidas frequentes</li><li>Contato</li></ul></div>
+      <div><h5>Legal</h5><ul><li>Política de Privacidade</li><li>Termos de Uso</li><li>Política de Cookies</li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Camargo Intermediação · CNPJ 00.000.000/0000-00</span><span>Desenvolvido por <b style="color:#fff">Sigacerto Technology</b></span></div>
+  </div></footer>
+
+  <!-- flutuantes -->
+  <div class="fab-wrap">
+    <div class="bubble" id="bubble">👋 Olá! Sou a <b>Cami</b>, assistente virtual. Posso tirar suas dúvidas sobre renegociação?</div>
+    <button class="fab bot" title="Assistente virtual" onclick="toggleChat()"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8a317" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r=".6" fill="#e8a317"/><circle cx="12" cy="10" r=".6" fill="#e8a317"/><circle cx="15" cy="10" r=".6" fill="#e8a317"/></svg></button>
+    <button class="fab wa" title="WhatsApp" onclick="openWA()"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></button>
+  </div>
+
+  <div class="chat" id="chat">
+    <div class="chat-h"><div class="av">🤖</div><div><b>Cami · Assistente Camargo</b><small>● on-line agora</small></div><button onclick="toggleChat()">×</button></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="chips" id="chips">
+      <button onclick="ask(this.textContent)">Como funciona a renegociação?</button>
+      <button onclick="ask(this.textContent)">Quanto tempo para limpar meu nome?</button>
+      <button onclick="ask(this.textContent)">Vocês atendem empresas?</button>
+      <button onclick="ask(this.textContent)">Quero falar com um especialista</button>
+    </div>
+    <div class="chat-in"><input id="chatIn" placeholder="Digite sua dúvida..." onkeydown="if(event.key==='Enter')send()"><button onclick="send()">➤</button></div>
+    <div class="chat-f">Assistente com IA · Sigacerto Technology</div>
+  </div>
+
+  <div class="modal" id="waModal"><div class="box">
+    <h3><span style="background:var(--wa);color:#fff;border-radius:50%;width:36px;height:36px;display:grid;place-items:center">✆</span> Falar no WhatsApp</h3>
+    <p>Informe seu nome e telefone para que um especialista possa te atender e retornar, se necessário.</p>
+    <div class="form" style="box-shadow:none;padding:0">
+      <input placeholder="Seu nome" id="wNome"><input placeholder="WhatsApp com DDD" id="wTel">
+      <button class="btn wa" onclick="goWA()">Abrir conversa no WhatsApp</button>
+      <button class="btn" style="justify-content:center;background:none;color:var(--muted)" onclick="closeWA()">Cancelar</button>
+    </div>
+  </div></div>
+</div>
+
+<!-- ============ CRM ============ -->
+<div id="crm">
+  <div class="crm-top">
+    <div class="logo"><div class="mark">C</div><div>Camargo CRM<small>Leads e negociações</small></div></div>
+    <div class="sp"></div>
+    <input placeholder="🔍 Buscar lead, CPF, CNPJ...">
+    <button class="back" onclick="showCRM(false)">← Voltar ao site</button>
+    <div class="user"><div class="avatar" style="background:var(--gold)">A</div>Andrea</div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><small>Leads no mês</small><b id="kTotal">0</b><em>▲ 18% vs. mês anterior</em></div>
+    <div class="kpi"><small>Via assistente IA</small><b id="kIA">0</b><em>Interações IA: 63/200</em></div>
+    <div class="kpi"><small>Via WhatsApp</small><b id="kWA">0</b><em>&nbsp;</em></div>
+    <div class="kpi"><small>Acordos fechados</small><b id="kOK">0</b><em>Conversão 24%</em></div>
+    <div class="kpi"><small>Valor negociado</small><b>R$ 48,2 mil</b><em>no mês</em></div>
+  </div>
+  <div class="filters"><span class="on">Todos</span><span>🤖 Assistente IA</span><span>💬 WhatsApp</span><span>📝 Formulário</span><span>🔎 Consultas</span><span>CPF</span><span>CNPJ</span><span>📅 Este mês</span></div>
+  <div class="board" id="board"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="proto-note">Protótipo visual · Sigacerto Technology</div>
+
+<script>
+// ---------- site
+let docType='CPF';
+function setDoc(b,t){docType=t;document.querySelectorAll('.search .tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('docIn').placeholder='Digite seu '+t}
+function tabC(b,k){document.querySelectorAll('.ctabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('cg-pf').style.display=k==='pf'?'grid':'none';document.getElementById('cg-pj').style.display=k==='pj'?'grid':'none'}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)}
+function consultar(){toast('🔎 Protótipo: aqui o visitante escolhe a consulta, paga via Pix e recebe o relatório em PDF.')}
+function lead(e){e.preventDefault();addCard({n:document.getElementById('fNome').value,src:'form',tp:document.getElementById('fTipo').value.includes('CNPJ')?'CNPJ':'CPF',d:'Pediu contato pelo formulário do site',v:'—'});e.target.reset();toast('✅ Recebemos seus dados! Lead registrado no CRM (veja em "Área da equipe").')}
+function openWA(){document.getElementById('waModal').classList.add('open')}
+function closeWA(){document.getElementById('waModal').classList.remove('open')}
+function goWA(){const n=document.getElementById('wNome').value||'Visitante';addCard({n,src:'wa',tp:'CPF',d:'Clicou no WhatsApp do site',v:'—'});closeWA();toast('💬 Lead registrado no CRM — no site real, o WhatsApp abre em seguida.')}
+
+// ---------- chat
+const msgs=document.getElementById('msgs');
+let chatStarted=false;
+function toggleChat(){const c=document.getElementById('chat');c.classList.toggle('open');document.getElementById('bubble').style.display='none';if(!chatStarted){chatStarted=true;bot('Olá! 👋 Eu sou a **Cami**, assistente virtual da Camargo Intermediação. Posso explicar como funciona a renegociação, prazos, consultas e documentos. Como posso ajudar?')}}
+function fmt(t){return t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function addMsg(t,who){const d=document.createElement('div');d.className='m '+who;d.innerHTML=fmt(t);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function bot(t,handoff){const ty=addMsg('<span class="typing"><span></span><span></span><span></span></span>','b');setTimeout(()=>{ty.innerHTML=fmt(t)+(handoff?'<br><a class="handoff" href="#" onclick="handoffWA();return false">💬 Falar com um especialista</a>':'');msgs.scrollTop=msgs.scrollHeight},900)}
+const KB=[
+ [/funciona|renegocia|como/i,'Funciona assim: 1) você nos informa seu CPF ou CNPJ; 2) um especialista levanta suas dívidas; 3) negociamos com os credores **descontos e parcelamentos**; 4) você só fecha se a proposta couber no seu bolso. Quer que eu te encaminhe para um especialista?'],
+ [/tempo|prazo|limpar|nome/i,'Depois do pagamento do acordo (ou da 1ª parcela), o credor tem **até 5 dias úteis** para retirar a restrição do SPC, Serasa e Boa Vista. 😉'],
+ [/empresa|cnpj|mei/i,'Sim! Atendemos **MEI, ME e EPP** com dívidas bancárias, protestos e restrições no CNPJ. Você também pode fazer uma consulta completa do CNPJ aqui no site.'],
+ [/score/i,'Com a retirada das restrições e as contas em dia, o score tende a subir gradualmente. Cada caso é diferente, por isso não prometemos pontuação, mas orientamos você.'],
+ [/desconto|quanto|valor/i,'Os descontos variam conforme o credor e o tempo da dívida — em alguns casos chegam a **até 90%**. Um especialista consegue ver as condições reais do seu caso.'],
+ [/especialista|humano|atendente|vendas|falar/i,null]
+];
+function ask(t){document.getElementById('chatIn').value=t;send()}
+function send(){const i=document.getElementById('chatIn');const t=i.value.trim();if(!t)return;i.value='';addMsg(t,'u');
+ const hit=KB.find(k=>k[0].test(t));
+ if(hit&&hit[1]===null){bot('Claro! Vou te transferir para a nossa **área de vendas**. Já preparei um resumo da nossa conversa para o especialista não precisar perguntar tudo de novo. 👇',true)}
+ else if(hit){bot(hit[1])}
+ else{bot('Boa pergunta! Posso te ajudar com renegociação de dívidas de CPF e CNPJ, prazos, consultas e documentos. Se preferir, te passo direto para um especialista.',true)}
+}
+function handoffWA(){addCard({n:'Visitante do chat',src:'ia',tp:'CPF',d:'Resumo IA: quer renegociar dívidas; perguntou sobre prazos e descontos.',v:'—'});toast('🤖 Lead com resumo da conversa registrado no CRM — no site real, abre o WhatsApp de vendas.')}
+
+// ---------- CRM
+const COLS=[['novo','Novo lead','#3b82f6'],['atend','Em atendimento','#8b5cf6'],['prop','Proposta enviada','#f59e0b'],['pag','Aguardando pagamento','#06b6d4'],['ok','Acordo fechado','#16a34a'],['perd','Perdido','#94a3b8']];
+const SRC={ia:['🤖 Assistente IA','ia'],wa:['💬 WhatsApp','wa'],form:['📝 Formulário','form'],cons:['🔎 Consulta','cons']};
+let cards=[
+ {c:'novo',n:'Carlos Eduardo Lima',src:'ia',tp:'CPF',d:'Resumo IA: dívida de cartão ~R$ 6 mil, quer parcelar em até 12x.',v:'R$ 6.000',t:'há 12 min'},
+ {c:'novo',n:'Padaria Pão Dourado ME',src:'cons',tp:'CNPJ',d:'Fez Relatório de Crédito PJ — 2 protestos encontrados.',v:'R$ 14.300',t:'há 40 min'},
+ {c:'novo',n:'Fernanda Souza',src:'wa',tp:'CPF',d:'Clicou no WhatsApp pela página de consultas.',v:'—',t:'há 1 h'},
+ {c:'atend',n:'Roberto Alves',src:'form',tp:'CPF',d:'Empréstimo pessoal em atraso + cheque especial.',v:'R$ 18.700',t:'ontem'},
+ {c:'atend',n:'Auto Peças Nogueira',src:'ia',tp:'CNPJ',d:'Resumo IA: restrição no SCPC impede crédito no banco.',v:'R$ 32.000',t:'ontem'},
+ {c:'prop',n:'Patrícia Mendes',src:'wa',tp:'CPF',d:'Proposta: 70% de desconto à vista no cartão.',v:'R$ 9.400',t:'2 dias'},
+ {c:'prop',n:'José Ricardo Prado',src:'cons',tp:'CPF',d:'SCPC Net PF — 3 credores. Proposta em 10x.',v:'R$ 5.250',t:'3 dias'},
+ {c:'pag',n:'Mariana Costa',src:'ia',tp:'CPF',d:'Acordo aceito, aguardando Pix da 1ª parcela.',v:'R$ 2.980',t:'3 dias'},
+ {c:'ok',n:'Studio Bella Estética',src:'form',tp:'CNPJ',d:'Acordo fechado com banco — 62% de desconto.',v:'R$ 21.500',t:'5 dias'},
+ {c:'ok',n:'Anderson Ribeiro',src:'wa',tp:'CPF',d:'Acordo quitado. Nome limpo. ✅',v:'R$ 3.100',t:'6 dias'},
+ {c:'perd',n:'Lucas Martins',src:'cons',tp:'CPF',d:'Sem retorno após 3 tentativas.',v:'—',t:'1 sem.'}
+];
+function addCard(o){cards.unshift(Object.assign({c:'novo',t:'agora'},o));renderBoard()}
+function renderBoard(){
+ const b=document.getElementById('board');b.innerHTML='';
+ COLS.forEach(([id,name,color])=>{
+  const list=cards.filter(x=>x.c===id);
+  const col=document.createElement('div');col.className='col';col.style.setProperty('--c',color);col.dataset.c=id;
+  col.innerHTML=`<h4><span class="t">${name}</span><i>${list.length}</i></h4>`;
+  list.forEach(k=>{const el=document.createElement('div');el.className='kc';el.draggable=true;el.style.setProperty('--c',color);
+   el.innerHTML=`<div class="top"><b>${k.n}</b><span class="src ${SRC[k.src][1]}">${SRC[k.src][0]}</span></div><p>${k.d}</p><div class="meta"><span><span class="tp">${k.tp}</span> · ${k.t}</span><span class="val">${k.v}</span><span class="waic" title="Abrir WhatsApp">✆</span></div>`;
+   el.ondragstart=e=>{e.dataTransfer.setData('i',cards.indexOf(k))};col.appendChild(el)});
+  col.ondragover=e=>{e.preventDefault();col.classList.add('drag')};col.ondragleave=()=>col.classList.remove('drag');
+  col.ondrop=e=>{e.preventDefault();cards[+e.dataTransfer.getData('i')].c=id;renderBoard()};
+  b.appendChild(col)});
+ document.getElementById('kTotal').textContent=cards.length;
+ document.getElementById('kIA').textContent=cards.filter(x=>x.src==='ia').length;
+ document.getElementById('kWA').textContent=cards.filter(x=>x.src==='wa').length;
+ document.getElementById('kOK').textContent=cards.filter(x=>x.c==='ok').length;
+}
+function showCRM(on){document.getElementById('site').style.display=on?'none':'block';document.getElementById('crm').style.display=on?'block':'none';window.scrollTo(0,0);if(on)renderBoard()}
+renderBoard();
+</script>
+</body>
+</html>
